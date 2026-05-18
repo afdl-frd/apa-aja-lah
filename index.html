@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Library Ikon -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Efek Ambient Background Blur -->
+  <div class="blur blur1"></div>
+  <div class="blur blur2"></div>
+
+  <div class="container">
+    
+    <!-- SIDEBAR NAVIGATION (DESKTOP) / TOP BAR (MOBILE) -->
+    <aside class="sidebar">
+      <div class="profile">
+        <div class="profile-img skeleton-glow">
+          <img src="assets/profile.jpg" alt="Profile" class="skeleton-hide">
+        </div>
+        <div class="profile-text">
+          <h2 class="skeleton-glow skeleton-text">Afdal cuuyyy</h2>
+          <p class="skeleton-glow skeleton-text-short">Informatics Student</p>
+        </div>
+        <div class="status skeleton-glow">
+          <div class="pulse"></div>
+          <span class="skeleton-hide">Aktif</span>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="active" onclick="showTab('home', this)">
+          <i data-lucide="home"></i> <span>Home</span>
+        </button>
+        <button onclick="showTab('projects', this)">
+          <i data-lucide="folder-git-2"></i> <span>Projects</span>
+        </button>
+        <button onclick="showTab('skills', this)">
+          <i data-lucide="award"></i> <span>Skills</span>
+        </button>
+        <!-- HALAMAN BARU: SERTIFIKAT -->
+        <button onclick="showTab('certificates', this)">
+          <i data-lucide="file-badge"></i> <span>Sertifikat</span>
+        </button>
+        <button onclick="showTab('experience', this)">
+          <i data-lucide="briefcase"></i> <span>Experience</span>
+        </button>
+        <button onclick="showTab('contact', this)">
+          <i data-lucide="mail"></i> <span>Contact</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="content">
+      
+      <!-- 1. HOME SECTION -->
+      <section id="home" class="active">
+        <div class="hero">
+          <div class="hero-text skeleton-glow">
+            <div class="skeleton-hide">
+              <h1>Halo, Saya Afdal</h1>
+              <h3>Web Developer & Student</h3>
+              <p>Fokus dalam mengembangkan aplikasi web fungsional yang bersih, responsif, dan memberikan pengalaman pengguna yang optimal.</p>
+            </div>
+          </div>
+          <div class="image-box skeleton-glow">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800" alt="Hero Image" class="zoomable skeleton-hide">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROJECTS SECTION -->
+      <section id="projects">
+        <h2 class="title">Project Terbaru</h2>
+        <div class="grid">
+          <div class="card skeleton-glow">
+            <div class="skeleton-hide">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600" alt="Project 1" class="zoomable">
+              <div class="card-body">
+                <h3>PDF-to-Image Compressor</h3>
+                <div class="tech">
+                  <span>JavaScript</span>
+                  <span>Apps Script</span>
+                </div>
+                <div class="buttons">
+                  <button class="btn-detail" onclick="openDetail('pdf-compressor')">Detail Project</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card skeleton-glow">
+            <div class="skeleton-hide">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600" alt="Project 2" class="zoomable">
+              <div class="card-body">
+                <h3>Management System</h3>
+                <div class="tech">
+                  <span>HTML/CSS</span>
+                  <span>JS</span>
+                </div>
+                <div class="buttons">
+                  <button class="btn-detail" onclick="openDetail('mgmt-system')">Detail Project</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SKILLS SECTION -->
+      <section id="skills">
+        <h2 class="title">Keahlian Saya</h2>
+        <h3 class="sub-title-skill">Technical / Hard Skills</h3>
+        <div class="skills-container">
+          <div class="skill-card skeleton-glow">
+            <div class="skeleton-hide skill-card-inner">
+              <div class="skill-img-box">
+                <img src="https://images.unsplash.com/photo-1627398242454-45a1465c2029?q=80&w=400" alt="Frontend Code" class="zoomable">
+              </div>
+              <div class="skill-details">
+                <div class="skill-top">
+                  <h4 class="skill-title-with-icon">
+                    <i data-lucide="layout-template" class="skill-icon"></i> Frontend Development
+                  </h4>
+                </div>
+                <p class="skill-desc">Membangun struktur web interaktif dan responsif menggunakan standar HTML5, CSS3 modern, serta manipulasi logika DOM murni dengan JavaScript.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-card skeleton-glow">
+            <div class="skeleton-hide skill-card-inner">
+              <div class="skill-img-box">
+                <img src="https://images.unsplash.com/photo-1489874282605-d3941535515b?q=80&w=400" alt="Google Cloud scripting" class="zoomable">
+              </div>
+              <div class="skill-details">
+                <div class="skill-top">
+                  <h4 class="skill-title-with-icon">
+                    <i data-lucide="cpu" class="skill-icon"></i> Google Apps Script & Automation
+                  </h4>
+                </div>
+                <p class="skill-desc">Otomatisasi pengolahan data internal menggunakan Google Workspace API, manipulasi Google Sheets secara asinkron, dan manajemen database berbasis awan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title-skill">Interpersonal / Soft Skills</h3>
+        <div class="skills-container">
+          <div class="skill-card skeleton-glow">
+            <div class="skeleton-hide skill-card-inner">
+              <div class="skill-img-box">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=400" alt="Team Coordination" class="zoomable">
+              </div>
+              <div class="skill-details">
+                <div class="skill-top">
+                  <h4 class="skill-title-with-icon">
+                    <i data-lucide="users-2" class="skill-icon"></i> Manajemen & Koordinasi Tim
+                  </h4>
+                </div>
+                <p class="skill-desc">Berpengalaman memimpin puluhan anggota dalam lingkup organisasi PMR, mengelola alur komunikasi internal, delegasi tugas secara adil, dan pemecahan masalah krusial di lapangan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-card skeleton-glow">
+            <div class="skeleton-hide skill-card-inner">
+              <div class="skill-img-box">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=400" alt="Adaptability Learning" class="zoomable">
+              </div>
+              <div class="skill-details">
+                <div class="skill-top">
+                  <h4 class="skill-title-with-icon">
+                    <i data-lucide="zap" class="skill-icon"></i> Adaptasi & Pembelajaran Cepat
+                  </h4>
+                </div>
+                <p class="skill-desc">Memiliki rasa ingin tahu tinggi terhadap teknologi baru. Mampu menyerap logika pemrograman baru atau instruksi prosedural medis darurat dalam waktu singkat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HALAMAN BARU: CERTIFICATES SECTION -->
+      <section id="certificates">
+        <h2 class="title">Sertifikat Penghargaan</h2>
+        <div class="cert-grid">
+          
+          <!-- Sertifikat 1 -->
+          <div class="cert-card skeleton-glow">
+            <div class="skeleton-hide">
+              <div class="cert-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1589330694653-ded6df03f754?q=80&w=600" alt="Sertifikat Web Dev" class="zoomable">
+              </div>
+              <div class="cert-body">
+                <span class="cert-tag">Keahlian</span>
+                <h3>Responsive Web Design</h3>
+                <p class="cert-issuer"><i data-lucide="building-2"></i> FreeCodeCamp Academy</p>
+                <p class="cert-date"><i data-lucide="calendar"></i> Desember 2025</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sertifikat 2 -->
+          <div class="cert-card skeleton-glow">
+            <div class="skeleton-hide">
+              <div class="cert-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1589330694653-ded6df03f754?q=80&w=600" alt="Sertifikat Medis PMR" class="zoomable">
+              </div>
+              <div class="cert-body">
+                <span class="cert-tag">Organisasi</span>
+                <h3>Pertolongan Pertama Tingkat Wira</h3>
+                <p class="cert-issuer"><i data-lucide="building-2"></i> Palang Merah Indonesia (PMI)</p>
+                <p class="cert-date"><i data-lucide="calendar"></i> Oktober 2025</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. EXPERIENCE SECTION -->
+      <section id="experience">
+        <h2 class="title">Pengalaman Organisasi</h2>
+        <div class="timeline">
+          <div class="timeline-item skeleton-glow">
+            <div class="skeleton-hide flex-timeline">
+              <div class="timeline-icon"><i data-lucide="users"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-date">2025 - Sekarang</span>
+                <h3>Koordinator PMR Wira</h3>
+                <h4>SMA Negeri 5 Pontianak (Angkatan 14 & 15)</h4>
+                <p>Bertanggung jawab memimpin koordinasi keanggotaan, merancang simulasi pertolongan pertama, serta mendigitalisasi sistem manajemen data organisasi.</p>
+                <div class="exp-gallery">
+                  <div class="exp-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=500" alt="Simulasi PMR" class="zoomable">
+                    <span class="img-caption">Simulasi Pertolongan Pertama</span>
+                  </div>
+                  <div class="exp-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=500" alt="Koordinasi Data" class="zoomable">
+                    <span class="img-caption">Pengelolaan Data Internal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONTACT SECTION -->
+      <section id="contact">
+        <h2 class="title">Hubungi Saya</h2>
+        <div class="contact-grid">
+          <div class="contact-card skeleton-glow animated-card" style="--card-index: 1;">
+            <div class="skeleton-hide card-inner">
+              <div class="contact-icon-box"><i data-lucide="mail"></i></div>
+              <h3>Email</h3>
+              <p>afdal@example.com</p>
+              <a href="mailto:afdal@example.com" class="contact-link">Kirim Pesan <i data-lucide="arrow-right"></i></a>
+            </div>
+          </div>
+          <!-- KARTU INSTAGRAM -->
+          <div class="contact-card skeleton-glow animated-card" style="--card-index: 2;">
+            <div class="skeleton-hide card-inner">
+              <!-- Ikon diganti menggunakan Inline SVG agar PASTI MUNCUL -->
+              <div class="contact-icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+              </div>
+              <h3>Instagram</h3>
+              <p>@afdal.frd</p>
+              <a href="https://instagram.com" target="_blank" class="contact-link">Ikuti Profil <i data-lucide="arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL LIGHTBOX FOTO -->
+  <div id="modal" class="modal">
+    <span class="close">&times;</span>
+    <img id="modalImg" src="" alt="Enlarged view">
+  </div>
+
+  <!-- MODAL PENJELASAN DETAIL PROYEK -->
+  <div id="projectDetailModal" class="modal-detail">
+    <div class="modal-detail-content">
+      <span class="close-detail" onclick="closeDetail()">&times;</span>
+      <h2 id="detailTitle">Judul Proyek</h2>
+      <div id="detailTech" class="tech" style="margin: 15px 0;"></div>
+      <p id="detailDescription">Penjelasan proyek akan muncul di sini.</p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
